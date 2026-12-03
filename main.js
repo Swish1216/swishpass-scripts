@@ -23,6 +23,23 @@ const PUBLIC_PATHS = [
 // Supabase sends confirmation links to the root domain with the token in the
 // hash. Detect it here and forward to /sign-in so the banner can display.
 (function() {
+  // /email-confirmed: show a message only. Never sign the user in on the web.
+  if (window.location.pathname.includes('/email-confirmed')) {
+    var h = window.location.hash || '';
+    if (h) history.replaceState(null, '', window.location.pathname);
+    if (h.includes('access_token') && window._supabase) {
+      window._supabase.auth.signOut({ scope: 'local' }).catch(function () {});
+    }
+    if (h.includes('error')) {
+      var showErr = function () {
+        var el = document.getElementById('email-confirmed-message');
+        if (el) el.textContent = 'This link has expired or was already used. If you already confirmed your email, just log in on the SwishPass app. Otherwise, open the app and request a new confirmation email.';
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showErr);
+      else showErr();
+    }
+    return;
+  }
   if (window.location.hash && window.location.hash.includes('access_token')) {
     var hash = window.location.hash;
     var path = window.location.pathname;

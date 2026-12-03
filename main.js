@@ -15,7 +15,8 @@ const PUBLIC_PATHS = [
   "/forgot-password",
   "/change-password",
   "/profile-setup",
-  "/username-setup"
+  "/username-setup",
+  "/email-confirmed"
 ];
 
 // ── Supabase email confirmation redirect ──────────────────────────────────
